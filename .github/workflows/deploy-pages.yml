@@ -46,6 +46,7 @@ jobs:
         run: |
           actual_url="${PAGES_BASE_URL%/}"
           expected_url="https://thopark.github.io/ChurchToolsCalendarEditor"
+          echo "Configured Pages URL: $actual_url"
           if [ "$actual_url" != "$expected_url" ]; then
             echo "::error::Pages URL is not the selected default URL; refusing to publish."
             exit 1
