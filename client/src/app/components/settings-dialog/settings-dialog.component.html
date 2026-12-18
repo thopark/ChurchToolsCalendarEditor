@@ -1,0 +1,22 @@
+<div class="dialog-backdrop" *ngIf="open" (click)="cancel.emit()">
+  <section class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title" (click)="$event.stopPropagation()">
+    <div class="dialog-icon"><app-icon name="tune"></app-icon></div>
+    <h2 id="settings-title">Verbindung einrichten</h2>
+    <p class="dialog-copy">Verbinde die Anwendung mit deiner ChurchTools-Installation.</p>
+    <form (ngSubmit)="submit()">
+      <label class="dialog-field" for="churchtools-base-url">Basis-URL
+        <input id="churchtools-base-url" name="baseUrl" type="url" [(ngModel)]="baseUrl" placeholder="https://gemeinde.church.tools" autocomplete="url">
+        <span>Ohne /api am Ende</span>
+      </label>
+      <label class="dialog-field" for="churchtools-login-token">Login-Token
+        <input id="churchtools-login-token" name="loginToken" type="password" [(ngModel)]="loginToken" autocomplete="off" placeholder="Persönlicher API-Token">
+      </label>
+      <p class="security-note"><app-icon name="lock"></app-icon>Der Token bleibt nur für diese Sitzung im Browser gespeichert.</p>
+      <p class="dialog-error" *ngIf="error">{{ error }}</p>
+      <div class="dialog-actions">
+        <button mat-button type="button" (click)="cancel.emit()" [disabled]="!hasSavedConnection">Abbrechen</button>
+        <button mat-flat-button color="primary" type="submit">Verbinden</button>
+      </div>
+    </form>
+  </section>
+</div>

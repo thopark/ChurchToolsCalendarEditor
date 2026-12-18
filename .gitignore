@@ -1,0 +1,7 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+/client/tools/.churchtools-session.json
+/client/tools/churchtools-api-smoke-report.json

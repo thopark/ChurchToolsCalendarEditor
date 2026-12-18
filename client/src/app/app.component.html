@@ -1,0 +1,51 @@
+<main class="app-shell">
+  <header class="topbar">
+    <a class="brand-mark" aria-hidden="true">CT</a>
+    <div class="brand-copy"><strong>ChurchTools Kalender</strong><span>Terminverwaltung</span></div>
+    <button mat-icon-button class="settings-button" aria-label="Einstellungen öffnen" (click)="settingsOpen.set(true)"><app-icon name="settings"></app-icon></button>
+  </header>
+
+  <app-calendar-filter
+    [calendars]="calendars()"
+    [selectedCalendarIds]="selectedCalendarIds()"
+    [startDate]="startDate"
+    [endDate]="endDate"
+    [loading]="loading()"
+    [saving]="saving()"
+    [dirty]="dirty()"
+    [resultCount]="visibleEvents().length"
+    [showResultCount]="appointmentsLoaded()"
+    [filterText]="filterText()"
+    (selectedCalendarIdsChange)="onCalendarSelectionChanged($event)"
+    (startDateChange)="onStartDateChanged($event)"
+    (endDateChange)="onEndDateChanged($event)"
+    (filterTextChange)="onFilterTextChanged($event)"
+    (updateRequested)="updateEvents()"
+    (saveRequested)="saveChanges()">
+  </app-calendar-filter>
+
+  <div class="error-banner" *ngIf="error()">
+    <app-icon name="error_outline"></app-icon>{{ error() }}
+    <button mat-button (click)="settingsOpen.set(true)">Einstellungen prüfen</button>
+  </div>
+
+  <app-appointments-table
+    [events]="events()"
+    [filterText]="filterText()"
+    [tags]="tags()"
+    [dirty]="dirty()"
+    [savedRevision]="savedRevision()"
+    (eventChanged)="eventChanged($event)"
+    (apiError)="showError($event)"
+    (updateRequested)="updateEvents()">
+  </app-appointments-table>
+</main>
+
+<app-settings-dialog
+  [open]="settingsOpen()"
+  [baseUrl]="api.baseUrl()"
+  [hasSavedConnection]="api.isConfigured()"
+  [error]="error()"
+  (cancel)="settingsOpen.set(false)"
+  (connect)="saveSettings($event)">
+</app-settings-dialog>

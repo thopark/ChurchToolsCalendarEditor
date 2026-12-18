@@ -1,0 +1,28 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+:root {
+  color-scheme: light;
+  --ink: #17231e;
+  --muted: #78827d;
+  --line: #e6ebe7;
+  --surface: #ffffff;
+  --canvas: #f5f7f5;
+  --green: #23734e;
+  --green-soft: #e9f4ed;
+  --amber: #bf8423;
+}
+
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font-family: "Segoe UI", Arial, Helvetica, sans-serif; }
+.mat-mdc-button-base, .mdc-button, .mdc-button__label { font-family: "Segoe UI", Arial, Helvetica, sans-serif !important; }
+.mat-mdc-form-field { width: 100%; }
+.mat-mdc-form-field-subscript-wrapper { min-height: 18px; }
+.mat-mdc-snack-bar-container { --mdc-snackbar-container-color: #203b2e; --mdc-snackbar-supporting-text-color: white; }

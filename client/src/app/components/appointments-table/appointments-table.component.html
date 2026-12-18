@@ -1,0 +1,56 @@
+<section class="table-card" *ngIf="events.length; else emptyState">
+  <div class="table-caption">
+    <div>
+      <h2>Termine</h2>
+      <p>Änderungen werden erst mit „Änderungen speichern“ übernommen. Serientermine werden einmal angezeigt; Änderungen gelten für die gesamte Serie.</p>
+    </div>
+    <span class="edit-hint"><app-icon name="edit"></app-icon> Direkt in der Tabelle bearbeiten</span>
+  </div>
+  <div class="table-scroll">
+    <table class="events-table" (keydown)="navigateRows($event)">
+      <thead><tr><th class="id-col">ID</th><th>Titel</th><th>Titelzusatz</th><th>Untertitel</th><th>Beginn</th><th>Ende</th><th>Schlagwörter</th><th>Beschreibung</th><th>Adresse</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let event of filteredEvents">
+          <td class="event-id">{{ event.id }}</td>
+          <td><input class="cell-input title-input" aria-label="Titel" [class.changed-field]="isChanged(event, 'title')" [(ngModel)]="event.title" (ngModelChange)="changed(event)"></td>
+          <td><span class="readonly-cell">{{ event.titleSuffix || '—' }}</span></td>
+          <td><input class="cell-input" aria-label="Untertitel" [class.changed-field]="isChanged(event, 'subtitle')" [(ngModel)]="event.subtitle" (ngModelChange)="changed(event)"></td>
+          <td><input class="cell-input time-input" aria-label="Beginn" [type]="event.allDay ? 'date' : 'datetime-local'" [class.changed-field]="isChanged(event, 'startTime')" [(ngModel)]="event.startTime" (ngModelChange)="changed(event)"></td>
+          <td><input class="cell-input time-input" aria-label="Ende" [type]="event.allDay ? 'date' : 'datetime-local'" [class.changed-field]="isChanged(event, 'endTime')" [(ngModel)]="event.endTime" (ngModelChange)="changed(event)"></td>
+          <td>
+            <details class="cell-choices" [class.changed-field]="isChanged(event, 'tags')">
+              <summary>{{ event.tags.length ? event.tags.length + ' ausgewählt' : 'Auswählen' }}</summary>
+              <div class="choice-list">
+                <label *ngFor="let tag of tags"><input type="checkbox" [checked]="event.tags.includes(tag.id)" (change)="toggleTag(event, tag.id, $any($event.target).checked)">{{ tag.name }}</label>
+                <span *ngIf="!tags.length" class="choice-empty">Keine Schlagwörter geladen</span>
+              </div>
+            </details>
+          </td>
+          <td><textarea class="cell-input description-input" aria-label="Beschreibung" rows="2" [class.changed-field]="isChanged(event, 'description')" [(ngModel)]="event.description" (ngModelChange)="changed(event)"></textarea></td>
+          <td>
+            <div class="address-entry">
+              <input class="cell-input address-select" aria-label="Adresse suchen" [class.changed-field]="isChanged(event, 'address')" [(ngModel)]="event.address" (ngModelChange)="searchAddresses($event, event)" placeholder="Adresse suchen">
+              <div class="address-suggestions" *ngIf="addressSearchEvent() === event && (addressSearchLoading() || addressSuggestions().length)">
+                <span *ngIf="addressSearchLoading()" class="choice-empty">Suche …</span>
+                <button type="button" class="address-option" *ngFor="let address of addressSuggestions()" (mousedown)="$event.preventDefault()" (click)="chooseAddress(event, address)">{{ address.name }}</button>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="!filteredEvents.length"><td class="no-matches" colspan="9">Keine Termine für diesen Suchbegriff gefunden.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="table-footer">
+    <span>{{ filteredEvents.length }} {{ filteredEvents.length === 1 ? 'Termin' : 'Termine' }} angezeigt</span>
+    <span *ngIf="dirty" class="unsaved"><span class="dirty-indicator"></span> Ungespeicherte Änderungen</span>
+  </footer>
+</section>
+
+<ng-template #emptyState>
+  <section class="empty-state">
+    <div class="empty-icon"><app-icon name="event_note"></app-icon></div>
+    <h2>Noch keine Termine geladen</h2>
+    <p>Wähle einen oder mehrere Kalender und einen Zeitraum aus. Mit „Aktualisieren“ werden passende Termine aus ChurchTools angezeigt.</p>
+  </section>
+</ng-template>

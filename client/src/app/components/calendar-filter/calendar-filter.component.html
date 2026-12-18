@@ -1,0 +1,43 @@
+<section class="filter-panel">
+  <div class="filter-fields">
+    <div class="filter-control calendar-filter">
+      <label for="calendar-filter">Kalender</label>
+      <details class="choice-popover">
+        <summary id="calendar-filter">{{ selectedCalendarIds.length }} ausgewählt</summary>
+        <div class="choice-list">
+          <label class="select-all-option">
+            <input type="checkbox" [checked]="allCalendarsSelected" [indeterminate]="someCalendarsSelected" [disabled]="!calendars.length" (change)="toggleAllCalendars($any($event.target).checked)">
+            Alle / keine auswÃ¤hlen
+          </label>
+          <hr class="choice-divider">
+          <label *ngFor="let calendar of calendars">
+            <input type="checkbox" [checked]="selectedCalendarIds.includes(calendar.id)" (change)="toggleCalendar(calendar.id, $any($event.target).checked)">
+            {{ calendar.name }}
+          </label>
+          <span *ngIf="!calendars.length" class="choice-empty">Kalender werden nach der Anmeldung geladen</span>
+        </div>
+      </details>
+    </div>
+    <div class="filter-control date-filter">
+      <label for="start-date">Von</label>
+      <input id="start-date" type="date" [ngModel]="startDate" (ngModelChange)="startDateChange.emit($event)">
+    </div>
+    <div class="filter-control date-filter">
+      <label for="end-date">Bis</label>
+      <input id="end-date" type="date" [ngModel]="endDate" (ngModelChange)="endDateChange.emit($event)">
+    </div>
+    <div class="filter-control text-filter">
+      <label for="appointment-search">Freitext</label>
+      <input id="appointment-search" type="search" placeholder="Titel, Untertitel, Beschreibung" [ngModel]="filterText" (ngModelChange)="filterTextChange.emit($event)">
+    </div>
+    <button mat-flat-button color="primary" class="update-button" (click)="updateRequested.emit()" [disabled]="loading">
+      <app-icon [name]="loading ? 'hourglass_top' : 'sync'"></app-icon>{{ loading ? 'Lädt …' : 'Aktualisieren' }}
+    </button>
+  </div>
+  <div class="filter-result-count" *ngIf="showResultCount" aria-live="polite">
+    <strong>{{ resultCount }}</strong><span>Termine</span>
+  </div>
+  <button mat-flat-button color="accent" class="save-button" (click)="saveRequested.emit()" [disabled]="!dirty || saving">
+    <app-icon name="save"></app-icon>{{ saving ? 'Speichert …' : 'Änderungen speichern' }}<span class="dirty-indicator" *ngIf="dirty"></span>
+  </button>
+</section>
